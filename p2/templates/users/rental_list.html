@@ -1,0 +1,18 @@
+{% extends 'layout.html' %}
+
+{% block content %}
+    <div class="container mt-5">
+        <h2 class="mb-4">Moje wypożyczenia</h2>
+        <ul class="list-group">
+            {% for rental in rentals %}
+                <li class="list-group-item d-flex justify-content-between align-items-center">
+                    {{ rental.book.title }} - Wypożyczono: {{ rental.rental_date.strftime('%Y-%m-%d') }}
+                    <form action="{{ url_for('users.return_book', rental_id=rental.id) }}" method="POST" class="mb-0">
+                        <button type="submit" class="btn btn-danger btn-sm">Zwróć książkę</button>
+                    </form>
+                </li>
+            {% endfor %}
+        </ul>
+        <a href="{{ url_for('users.dashboard') }}" class="btn btn-primary mt-3">Powrót do dashboardu</a>
+    </div>
+{% endblock %}

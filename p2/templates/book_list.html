@@ -1,0 +1,16 @@
+{% extends 'layout.html' %}
+
+{% block content %}
+    <div class="container mt-5">
+        <h1 class="mb-4">Lista książek</h1>
+        <a href="{{ url_for('books.add_book') }}" class="btn btn-primary mb-3">Dodaj książkę</a>
+        <a href="{{ url_for('main.index') }}" class="btn btn-primary mb-3">Powrot</a>
+        <ul class="list-group">
+            {% for book in books %}
+                <li class="list-group-item">
+                    <strong>{{ book.title }}</strong> by {{ book.author }} ({{ book.genre }})
+                </li>
+            {% endfor %}
+        </ul>
+    </div>
+{% endblock %}

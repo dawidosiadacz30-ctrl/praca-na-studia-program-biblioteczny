@@ -1,0 +1,67 @@
+{% extends 'layout.html' %}
+
+{% block content %}
+    <div class="container mt-5">
+        <a href="{{ url_for('main.index') }}" class="btn btn-primary mb-3">Powrot</a>
+        <h1><center>Raporty i Statystyki</h1>
+        <h2>Popularność Książek</h2>
+        <table class="table table-bordered">
+            <thead>
+                <tr>
+                    <th>Tytuł Książki</th>
+                    <th>Liczba Wypożyczeń</th>
+                </tr>
+            </thead>
+            <tbody>
+                {% for book, rental_count in book_popularity %}
+                <tr>
+                    <td>{{ book }}</td>
+                    <td>{{ rental_count }}</td>
+                </tr>
+                {% endfor %}
+            </tbody>
+        </table>
+
+        <h2>Historia Wypożyczeń</h2>
+        <table class="table table-bordered">
+            <thead>
+                <tr>
+                    <th>ID Wypożyczenia</th>
+                    <th>Tytuł Książki</th>
+                    <th>Użytkownik</th>
+                    <th>Data Wypożyczenia</th>
+                    <th>Data Zwrotu</th>
+                </tr>
+            </thead>
+            <tbody>
+                {% for rental_id, book, user, rental_date, return_date in rental_history %}
+                <tr>
+                    <td>{{ rental_id }}</td>
+                    <td>{{ book }}</td>
+                    <td>{{ user }}</td>
+                    <td>{{ rental_date }}</td>
+                    <td>{{ return_date or "Nie zwrócono" }}</td>
+                </tr>
+                {% endfor %}
+            </tbody>
+        </table>
+
+        <h2>Aktywność Użytkowników</h2>
+        <table class="table table-bordered">
+            <thead>
+                <tr>
+                    <th>Użytkownik</th>
+                    <th>Liczba Wypożyczeń</th>
+                </tr>
+            </thead>
+            <tbody>
+                {% for user, rental_count in user_activity %}
+                <tr>
+                    <td>{{ user }}</td>
+                    <td>{{ rental_count }}</td>
+                </tr>
+                {% endfor %}
+            </tbody>
+        </table>
+    </div>
+{% endblock %}

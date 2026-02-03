@@ -1,0 +1,30 @@
+{% extends 'layout.html' %}
+
+{% block content %}
+    <div class="container mt-5">
+        <h1 class="mb-4">Dodaj użytkownika</h1>
+        <form method="post">
+            <div class="mb-3">
+                <label for="username" class="form-label">Imię: (login)</label>
+                <input type="text" name="username" id="username" class="form-control" required>
+            </div>
+            <div class="mb-3">
+                <label for="password" class="form-label">Hasło:</label>
+                <input type="password" name="password" class="form-control" required>
+            </div>
+            <div class="mb-3">
+                <label for="email" class="form-label">Email:</label>
+                <input type="email" name="email" id="email" class="form-control" required>
+            </div>
+            <div class="mb-3">
+                <label for="role" class="form-label">Rola:</label>
+                <select name="role" id="role" class="form-select" required>
+                    <option value="admin">Administrator</option>
+                    <option value="user">Użytkownik</option>
+                </select>
+            </div>
+            <button type="submit" class="btn btn-primary">Dodaj</button>
+            <a href="{{ url_for('users.user_list') }}" class="btn btn-secondary ml-2">Powrót</a>
+        </form>
+    </div>
+{% endblock %}

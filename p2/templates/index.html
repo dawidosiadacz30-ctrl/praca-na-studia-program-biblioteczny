@@ -1,0 +1,15 @@
+{% extends "layout.html" %}
+
+{% block title %}Strona Główna{% endblock %}
+
+{% block content %}
+<h1 class="mb-4">Moduły biblioteczne</h1>
+<ul class="list-group">
+    <li class="list-group-item"><a href="{{ url_for('books.book_list') }}">Moduł Książek</a></li>
+    <li class="list-group-item"><a href="{{ url_for('users.user_list') }}">Moduł Użytkowników</a></li>
+    <li class="list-group-item"><a href="{{ url_for('rentals.rental_list') }}">Moduł Wypożyczeń</a></li>
+    <li class="list-group-item"><a href="{{ url_for('reports.report_list') }}">Raporty i Statystyki</a></li>
+    <li class="list-group-item"><a href="{{ url_for('auth.login') }}">Zaloguj się</a></li>
+    <li class="list-group-item"><a href="{{ url_for('auth.register') }}">Zarejestruj się</a></li>
+</ul>
+{% endblock %}

@@ -1,0 +1,37 @@
+{% extends "layout.html" %}
+
+{% block content %}
+<div class="container mt-5">
+    <h1 class="mb-4">Lista wypożyczeń</h1>
+    <table class="table table-bordered">
+        <thead>
+            <tr>
+                <th>ID</th>
+                <th>Użytkownik</th>
+                <th>Książka</th>
+                <th>Data wypożyczenia</th>
+                <th>Data zwrotu</th>
+                <th>Akcje</th>
+            </tr>
+        </thead>
+        <tbody>
+            {% for rental in rentals %}
+            <tr>
+                <td>{{ rental.id }}</td>
+                <td>{{ rental.user.username }}</td> <!-- Nazwa użytkownika -->
+                <td>{{ rental.book.title }}</td>     <!-- Tytuł książki -->
+                <td>{{ rental.rental_date }}</td>    <!-- Data wypożyczenia -->
+                <td>{{ rental.return_date }}</td>    <!-- Data zwrotu -->
+                <td>
+                    <form action="{{ url_for('admin.delete_rental', rental_id=rental.id) }}" method="POST">
+                        <button type="submit" class="btn btn-danger btn-sm">Usuń</button>
+                    </form>
+                </td>
+            </tr>
+            {% endfor %}
+        </tbody>
+    </table>
+    <br>
+    <a href="{{ url_for('admin.dashboard') }}" class="btn btn-secondary">Powrót do panelu</a>
+</div>
+{% endblock %}
